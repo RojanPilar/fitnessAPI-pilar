@@ -1,0 +1,163 @@
+{
+  "fitnessAPI": {
+    "description": "Fitness Tracker REST API - S83 Mock Technical Exam",
+    "baseURL": "http://localhost:4000",
+    "routes": [
+      {
+        "name": "Register User",
+        "method": "POST",
+        "endpoint": "/users/register",
+        "protected": false,
+        "requestBody": {
+          "email": "string (required)",
+          "password": "string (required)"
+        },
+        "successResponse": {
+          "statusCode": 201,
+          "body": { "message": "Registered Successfully" }
+        }
+      },
+      {
+        "name": "Login User",
+        "method": "POST",
+        "endpoint": "/users/login",
+        "protected": false,
+        "requestBody": {
+          "email": "string (required)",
+          "password": "string (required)"
+        },
+        "successResponse": {
+          "statusCode": 200,
+          "body": { "access": "<JWT token>" }
+        }
+      },
+      {
+        "name": "Get User Details",
+        "method": "GET",
+        "endpoint": "/users/details",
+        "protected": true,
+        "headers": { "Authorization": "Bearer <token>" },
+        "successResponse": {
+          "statusCode": 200,
+          "body": {
+            "user": {
+              "_id": "string",
+              "email": "string",
+              "isAdmin": false,
+              "__v": 0
+            }
+          }
+        }
+      },
+      {
+        "name": "Add Workout",
+        "method": "POST",
+        "endpoint": "/workouts/addWorkout",
+        "protected": true,
+        "headers": { "Authorization": "Bearer <token>" },
+        "requestBody": {
+          "name": "string (required)",
+          "duration": "string (required)"
+        },
+        "note": "userId is NOT sent in body — taken from JWT",
+        "successResponse": {
+          "statusCode": 201,
+          "body": {
+            "userId": "string",
+            "name": "string",
+            "duration": "string",
+            "status": "pending",
+            "_id": "string",
+            "dateAdded": "ISO date string",
+            "__v": 0
+          }
+        }
+      },
+      {
+        "name": "Get My Workouts",
+        "method": "GET",
+        "endpoint": "/workouts/getMyWorkouts",
+        "protected": true,
+        "headers": { "Authorization": "Bearer <token>" },
+        "successResponse": {
+          "statusCode": 200,
+          "body": {
+            "workouts": [
+              {
+                "_id": "string",
+                "userId": "string",
+                "name": "string",
+                "duration": "string",
+                "status": "pending",
+                "dateAdded": "ISO date string",
+                "__v": 0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "Update Workout",
+        "method": "PATCH",
+        "endpoint": "/workouts/updateWorkout/:id",
+        "protected": true,
+        "headers": { "Authorization": "Bearer <token>" },
+        "urlParam": "id - the workout's _id",
+        "requestBody": {
+          "name": "string (optional)",
+          "duration": "string (optional)"
+        },
+        "successResponse": {
+          "statusCode": 200,
+          "body": {
+            "message": "Workout updated successfully",
+            "updatedWorkout": {
+              "_id": "string",
+              "userId": "string",
+              "name": "string",
+              "duration": "string",
+              "status": "pending",
+              "dateAdded": "ISO date string",
+              "__v": 0
+            }
+          }
+        }
+      },
+      {
+        "name": "Delete Workout",
+        "method": "DELETE",
+        "endpoint": "/workouts/deleteWorkout/:id",
+        "protected": true,
+        "headers": { "Authorization": "Bearer <token>" },
+        "urlParam": "id - the workout's _id",
+        "successResponse": {
+          "statusCode": 200,
+          "body": { "message": "Workout deleted successfully" }
+        }
+      },
+      {
+        "name": "Complete Workout Status",
+        "method": "PATCH",
+        "endpoint": "/workouts/completeWorkoutStatus/:id",
+        "protected": true,
+        "headers": { "Authorization": "Bearer <token>" },
+        "urlParam": "id - the workout's _id",
+        "successResponse": {
+          "statusCode": 200,
+          "body": {
+            "message": "Workout status updated successfully",
+            "updatedWorkout": {
+              "_id": "string",
+              "userId": "string",
+              "name": "string",
+              "duration": "string",
+              "status": "completed",
+              "dateAdded": "ISO date string",
+              "__v": 0
+            }
+          }
+        }
+      }
+    ]
+  }
+}
